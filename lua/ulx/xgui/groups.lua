@@ -815,8 +815,9 @@ function groups.populateRestrictionArgs( cmd, accessStr )
 	end
 	groups.applyButton = xlib.makebutton{ h=20, label="Apply restrictions", parent=groups.rArgList }
 	groups.applyButton.DoClick = function( self )
-		if ( groups.access_lines[cmd].Columns[2].disabled or groups.access_lines[cmd]:GetColumnText(4) == "" ) or outstr ~= accessStr then
-			RunConsoleCommand( "ulx", "groupallow", groups.list:GetValue(), cmd, groups.generateAccessString() )
+		local restrictions = groups.generateAccessString()
+		if groups.access_lines[cmd].Columns[2].disabled or groups.access_lines[cmd]:GetColumnText(4) == "" or restrictions ~= accessStr then
+			RunConsoleCommand( "ulx", "groupallow", groups.list:GetValue(), cmd, restrictions )
 		end
 	end
 	groups.rArgList:Add( groups.applyButton )

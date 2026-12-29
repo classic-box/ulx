@@ -47,7 +47,7 @@ local function doAdvertCfg( path, noMount )
 	for group_name, row in pairs( data_root ) do
 		if type( group_name ) == "number" then -- Must not be a group
 			local color = Color( tonumber( row.red ) or ULib.DEFAULT_TSAY_COLOR.r, tonumber( row.green ) or ULib.DEFAULT_TSAY_COLOR.g, tonumber( row.blue ) or ULib.DEFAULT_TSAY_COLOR.b )
-			ulx.addAdvert( row.text or "NO TEXT SUPPLIED FOR THIS ADVERT", tonumber( row.time ) or 300, _, color, tonumber( row.time_on_screen ) )
+			ulx.addAdvert( row.text or "NO TEXT SUPPLIED FOR THIS ADVERT", tonumber( row.time ) or 300, nil, color, tonumber( row.time_on_screen ) )
 		else -- Must be a group
 			if type( row ) ~= "table" then Msg( "[ULX] Error in advert config: Adverts are not properly formatted!\n" ) return end
 			for i=1, #row do
@@ -142,7 +142,7 @@ local function doCfg()
 		end
 	end
 
-	ULib.namedQueueFunctionCall( "ULXConfigExec", hook.Call, ulx.HOOK_ULXDONELOADING, _ ) -- We're done loading! Wait a tick so the configs load.
+	ULib.namedQueueFunctionCall( "ULXConfigExec", hook.Call, ulx.HOOK_ULXDONELOADING, nil ) -- We're done loading! Wait a tick so the configs load.
 
 	if not game.IsDedicated() then
 		hook.Remove( "PlayerInitialSpawn", "ULXDoCfg" )

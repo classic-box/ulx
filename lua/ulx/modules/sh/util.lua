@@ -97,7 +97,7 @@ if SERVER then
 		local time = "for #s"
 		if minutes == 0 then time = "permanently" end
 		local str = "#A banned steamid #s "
-		displayid = steamid
+		local displayid = steamid
 		if name then
 			displayid = displayid .. "(" .. name .. ") "
 		end
@@ -124,7 +124,7 @@ if SERVER then
 		end
 
 		local banData = ULib.getBan( steamid )
-		name = banData and banData.name
+		local name = banData and banData.name
 
 		ULib.unban( steamid, calling_ply )
 		if name then
@@ -183,7 +183,7 @@ if SERVER then
 		local hookTable = hook.GetTable()["KeyPress"]
 		if hookTable and hookTable["ulx_unspectate_" .. calling_ply:EntIndex()] then
 			-- Simulate keypress to properly exit spectate.
-			hook.Call( "KeyPress", _, calling_ply, IN_FORWARD )
+			hook.Call( "KeyPress", nil, calling_ply, IN_FORWARD )
 		end
 
 		if ulx.getExclusive( calling_ply, calling_ply ) then
@@ -253,7 +253,7 @@ spectate:help( "Spectate target." )
 if SERVER then
 	function ulx.addForcedDownload( path )
 		if ULib.fileIsDir( path ) then
-			files = ULib.filesInDir( path )
+			local files = ULib.filesInDir( path )
 			for _, v in ipairs( files ) do
 				ulx.addForcedDownload( path .. "/" .. v )
 			end

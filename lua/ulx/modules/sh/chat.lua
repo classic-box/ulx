@@ -52,7 +52,7 @@ asay:help( "Send a message to currently connected admins." )
 ------------------------------ Tsay ------------------------------
 if SERVER then
 	function ulx.tsay( calling_ply, message )
-		ULib.tsay( _, message )
+		ULib.tsay( nil, message )
 
 		if ULib.toBool( GetConVarNumber( "ulx_logChat" ) ) then
 			ulx.logString( string.format( "(tsay from %s) %s", calling_ply:IsValid() and calling_ply:Nick() or "Console", message ) )
@@ -67,7 +67,7 @@ tsay:help( "Send a message to everyone in the chat box." )
 ------------------------------ Csay ------------------------------
 if SERVER then
 	function ulx.csay( calling_ply, message )
-		ULib.csay( _, message )
+		ULib.csay( nil, message )
 
 		if ULib.toBool( GetConVarNumber( "ulx_logChat" ) ) then
 			ulx.logString( string.format( "(csay from %s) %s", calling_ply:IsValid() and calling_ply:Nick() or "Console", message ) )
@@ -126,11 +126,11 @@ if SERVER then
 			for i, line in ipairs( lines ) do
 				local trimmed = line:Trim()
 				if trimmed:len() > 0 then
-					ULib.tsayColor( _, true, info.color, trimmed ) -- Delaying runs one message every frame (to ensure correct order)
+					ULib.tsayColor( nil, true, info.color, trimmed ) -- Delaying runs one message every frame (to ensure correct order)
 				end
 			end
 		else
-			ULib.csay( _, message, info.color, info.len )
+			ULib.csay( nil, message, info.color, info.len )
 		end
 
 		ULib.queueFunctionCall( function()
@@ -200,7 +200,7 @@ gimp:addParam{ type=ULib.cmds.PlayersArg }
 gimp:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 gimp:defaultAccess( ULib.ACCESS_ADMIN )
 gimp:help( "Gimps target(s) so they are unable to chat normally." )
-gimp:setOpposite( "ulx ungimp", {_, _, true}, "!ungimp" )
+gimp:setOpposite( "ulx ungimp", {nil, nil, true}, "!ungimp" )
 
 ------------------------------ Mute ------------------------------
 if SERVER then
@@ -258,7 +258,7 @@ mute:addParam{ type=ULib.cmds.StringArg, hint="reason", ULib.cmds.optional }
 mute:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 mute:defaultAccess( ULib.ACCESS_ADMIN )
 mute:help( "Mutes target so they are unable to chat." )
-mute:setOpposite( "ulx unmute", {_, _, _, _, true}, "!unmute" )
+mute:setOpposite( "ulx unmute", {nil, nil, nil, nil, true}, "!unmute" )
 
 if SERVER then
 	local function gimpCheck( ply, strText )
@@ -336,7 +336,7 @@ gag:addParam{ type=ULib.cmds.StringArg, hint="reason", ULib.cmds.optional }
 gag:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 gag:defaultAccess( ULib.ACCESS_ADMIN )
 gag:help( "Gag target, disables microphone." )
-gag:setOpposite( "ulx ungag", {_, _, _, _, true}, "!ungag" )
+gag:setOpposite( "ulx ungag", {nil, nil, nil, nil, true}, "!ungag" )
 
 if SERVER then
 	local function gagHook( listener, talker )

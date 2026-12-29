@@ -15,7 +15,7 @@ function ulx.getVersion() -- This function will be removed in the future
 	return ULib.pluginVersionStr( "ULX" )
 end
 
-local ulxCommand = inheritsFrom( ULib.cmds.TranslateCommand )
+local ulxCommand = ULib.inheritsFrom( ULib.cmds.TranslateCommand )
 
 function ulxCommand:logString( str )
 	Msg( "Warning: <ulx command>:logString() was called, this function is being phased out!\n" )

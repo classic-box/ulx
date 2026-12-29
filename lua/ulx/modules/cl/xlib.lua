@@ -152,7 +152,7 @@ function xlib.makebutton( t )
 				self.m_Image:SetPos( (self:GetWide() - self.m_Image:GetWide()) * 0.5, (self:GetTall() - self.m_Image:GetTall()) * 0.5 )
 				self:SetTextInset( self.m_Image:GetWide() + 16, 0 )
 			end
-			DLabel.PerformLayout( self )
+			vgui.GetControlTable("DLabel").PerformLayout(self)
 		end
 	end
 	if not t.tooltipwidth then t.tooltipwidth = 250 end
@@ -708,8 +708,6 @@ function xlib.makeslider( t )
 		self:LockCursor()
 	end
 	pnl.Scratch.OnMouseReleased = function( self, mousecode )
-		g_Active = nil
-
 		self:SetActive( false )
 		self:MouseCapture( false )
 		self:SetCursor( "sizewe" )
@@ -802,7 +800,7 @@ function PANEL:Init()
 	end
 	self.ColorCube.Knob.OnMouseReleased = function( self, mcode )
 		self:GetParent():GetParent():OnChange( self:GetParent():GetParent():GetColor() )
-		return DLabel.OnMouseReleased( self, mousecode )
+		return vgui.GetControlTable("DLabel").OnMouseReleased(self, mcode)
 	end
 
 	self.txtR = xlib.makenumberwang{ x=7, y=110, w=35, value=255, parent=self }
@@ -1199,7 +1197,7 @@ xlib.addToAnimQueue = function( obj, ... )
 		table.insert( outTable, function() xlib.animRunning = true  obj( unpack( arg ) )  xlib.animQueue_call() end )
 	elseif type( obj ) == "string" and xlib.animTypes[obj] then
 		--arg[1] should be data table, arg[2] should be length
-		length = arg[2] or xgui.settings.animTime or 1
+		local length = arg[2] or xgui.settings.animTime or 1
 		xlib.animStep = xlib.animStep + 1
 		table.insert( outTable, function() xlib.animRunning = xlib.animTypes[obj]  xlib.animRunning:Start( ( xlib.curAnimStep ~= -1 and ( length/xlib.curAnimStep ) or 0 ), arg[1] ) end )
 	else

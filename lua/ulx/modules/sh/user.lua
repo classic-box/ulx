@@ -288,7 +288,7 @@ if SERVER then
 			return
 		end
 
-		ULib.ucl.addGroup( group_name, _, inherit_from )
+		ULib.ucl.addGroup( group_name, nil, inherit_from )
 		ulx.fancyLogAdmin( calling_ply, "#A created group #s which inherits rights from group #s", group_name, inherit_from )
 	end
 end
@@ -375,13 +375,6 @@ groupallow:help( "Add to a group's access." )
 
 if SERVER then
 	function ulx.groupdeny( calling_ply, group_name, access_string )
-		local accessTable
-		if access_tag and access_tag ~= "" then
-			accessTable = { [access_string]=access_tag }
-		else
-			accessTable = { access_string }
-		end
-
 		local success = ULib.ucl.groupAllow( group_name, access_string, true )
 		if success then
 			ulx.fancyLogAdmin( calling_ply, "#A revoked access #q to group #s", access_string, group_name )

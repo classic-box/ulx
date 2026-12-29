@@ -74,7 +74,7 @@ function ulx.logUserAct( ply, target, action, hide_echo )
 		local echo
 		if level == 1 then
 			echo = action:gsub( "#A", nick, 1 )
-			ULib.tsay( _, echo, true )
+			ULib.tsay( nil, echo, true )
 		end
 	elseif level > 0 then
 		local echo = action:gsub( "#A", "(SILENT)" .. nick, 1 )
@@ -112,7 +112,7 @@ function ulx.logServAct( ply, action, hide_echo )
 		local echo
 		if level == 1 then
 			echo = action:gsub( "#A", nick, 1 )
-			ULib.tsay( _, echo, true )
+			ULib.tsay( nil, echo, true )
 		end
 	elseif level > 0 then
 		local echo = action:gsub( "#A", "(SILENT)" .. nick, 1 )
@@ -250,7 +250,7 @@ function ulx.logSpawn( txt )
 	if logSpawnsEcho:GetInt() == 1 then
 		echoToAdmins( txt )
 	elseif logSpawnsEcho:GetInt() == 2 then -- All players
-		ULib.console( _, txt )
+		ULib.console( nil, txt )
 	end
 end
 
@@ -534,5 +534,5 @@ function ulx.fancyLogAdmin( calling_ply, format, ... )
 end
 
 function ulx.fancyLog( format, ... )
-	ulx.fancyLogAdmin( _, format, ... )
+	ulx.fancyLogAdmin( nil, format, ... )
 end

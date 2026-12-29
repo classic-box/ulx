@@ -31,13 +31,13 @@ local userMapvote = {} -- Indexed by player.
 local mapvotes = {} -- Indexed by map.
 ulx.timedVeto = nil
 
-ulx.convar( "votemapEnabled", "1", _, ULib.ACCESS_ADMIN ) -- Enable/Disable the entire votemap command
-ulx.convar( "votemapMintime", "10", _, ULib.ACCESS_ADMIN ) -- Time after map change before votes count.
-ulx.convar( "votemapWaittime", "5", _, ULib.ACCESS_ADMIN ) -- Time before a user must wait before they can change their vote.
-ulx.convar( "votemapSuccessratio", "0.5", _, ULib.ACCESS_ADMIN ) -- Ratio of (votes for map)/(total players) needed to change map. (Rounds up)
-ulx.convar( "votemapMinvotes", "3", _, ULib.ACCESS_ADMIN ) -- Number of minimum votes needed to change map (Prevents llamas). This supersedes the above convar on small servers.
-ulx.convar( "votemapVetotime", "30", _, ULib.ACCESS_ADMIN ) -- Time in seconds an admin has after a successful votemap to veto the vote. Set to 0 to disable.
-ulx.convar( "votemapMapmode", "1", _, ULib.ACCESS_ADMIN ) -- 1 = Use all maps but what's specified below, 2 = Use only the maps specified below.
+ulx.convar( "votemapEnabled", "1", nil, ULib.ACCESS_ADMIN ) -- Enable/Disable the entire votemap command
+ulx.convar( "votemapMintime", "10", nil, ULib.ACCESS_ADMIN ) -- Time after map change before votes count.
+ulx.convar( "votemapWaittime", "5", nil, ULib.ACCESS_ADMIN ) -- Time before a user must wait before they can change their vote.
+ulx.convar( "votemapSuccessratio", "0.5", nil, ULib.ACCESS_ADMIN ) -- Ratio of (votes for map)/(total players) needed to change map. (Rounds up)
+ulx.convar( "votemapMinvotes", "3", nil, ULib.ACCESS_ADMIN ) -- Number of minimum votes needed to change map (Prevents llamas). This supersedes the above convar on small servers.
+ulx.convar( "votemapVetotime", "30", nil, ULib.ACCESS_ADMIN ) -- Time in seconds an admin has after a successful votemap to veto the vote. Set to 0 to disable.
+ulx.convar( "votemapMapmode", "1", nil, ULib.ACCESS_ADMIN ) -- 1 = Use all maps but what's specified below, 2 = Use only the maps specified below.
 
 function ulx.votemapVeto( calling_ply )
 	if not ulx.timedVeto then
@@ -48,7 +48,7 @@ function ulx.votemapVeto( calling_ply )
 	timer.Remove( "ULXVotemap" )
 	ulx.timedVeto = nil
 	hook.Call( ulx.HOOK_VETO )
-	ULib.tsay( _, "Votemap changelevel halted.", true )
+	ULib.tsay( nil, "Votemap changelevel halted.", true )
 	ulx.logServAct( calling_ply, "#A vetoed the votemap" )
 end
 -- The command is defined at the end of vote.lua
@@ -138,7 +138,7 @@ function ulx.votemap( calling_ply, map )
 	local votes_needed = math.ceil( math.max( minvotes, successratio * #player.GetAll() ) ) -- Round up whatever the largest is.
 
 	-- TODO, color?
-	ULib.tsay( _, string.format( "%s voted for %s (%i/%i). Say \"!votemap %i\" to vote for this map too.", calling_ply:Nick(), ulx.votemaps[ mapid ], mapvotes[ mapid ], votes_needed, mapid ), true )
+	ULib.tsay( nil, string.format( "%s voted for %s (%i/%i). Say \"!votemap %i\" to vote for this map too.", calling_ply:Nick(), ulx.votemaps[ mapid ], mapvotes[ mapid ], votes_needed, mapid ), true )
 	ulx.logString( string.format( "%s voted for %s (%i/%i)", calling_ply:Nick(), ulx.votemaps[ mapid ], mapvotes[ mapid ], votes_needed ) )
 
 	if mapvotes[ mapid ] >= votes_needed then
@@ -155,11 +155,11 @@ function ulx.votemap( calling_ply, map )
 		end
 
 		if #admins <= 0 or vetotime < 1 then
-			ULib.tsay( _, "Vote for map " .. ulx.votemaps[ mapid ] .. " successful! Changing levels now.", true ) -- TODO, color?
+			ULib.tsay( nil, "Vote for map " .. ulx.votemaps[ mapid ] .. " successful! Changing levels now.", true ) -- TODO, color?
 			ulx.logString( "Votemap for " .. ulx.votemaps[ mapid ] .. " won." )
 			game.ConsoleCommand( "changelevel " .. ulx.votemaps[ mapid ] .. "\n" )
 		else
-			ULib.tsay( _, "Vote for map " .. ulx.votemaps[ mapid ] .. " successful! Now pending admin approval. (" .. vetotime .. " seconds)", true ) -- TODO, color?
+			ULib.tsay( nil, "Vote for map " .. ulx.votemaps[ mapid ] .. " successful! Now pending admin approval. (" .. vetotime .. " seconds)", true ) -- TODO, color?
 			for _, player in ipairs( admins ) do
 				ULib.tsay( player, "To veto this vote, just say \"!veto\"", true ) -- TODO, color?
 			end

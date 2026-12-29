@@ -164,7 +164,7 @@ ignite:addParam{ type=ULib.cmds.NumArg, min=1, max=300, default=300, hint="secon
 ignite:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 ignite:defaultAccess( ULib.ACCESS_ADMIN )
 ignite:help( "Ignites target(s)." )
-ignite:setOpposite( "ulx unignite", {_, _, _, true}, "!unignite" )
+ignite:setOpposite( "ulx unignite", {nil, nil, nil, true}, "!unignite" )
 
 if SERVER then
 	local function checkFireDeath( ply )
@@ -268,7 +268,7 @@ freeze:addParam{ type=ULib.cmds.PlayersArg }
 freeze:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 freeze:defaultAccess( ULib.ACCESS_ADMIN )
 freeze:help( "Freezes target(s)." )
-freeze:setOpposite( "ulx unfreeze", {_, _, true}, "!unfreeze" )
+freeze:setOpposite( "ulx unfreeze", {nil, nil, true}, "!unfreeze" )
 
 ------------------------------ God ------------------------------
 if SERVER then
@@ -312,7 +312,7 @@ god:addParam{ type=ULib.cmds.PlayersArg, ULib.cmds.optional }
 god:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 god:defaultAccess( ULib.ACCESS_ADMIN )
 god:help( "Grants god mode to target(s)." )
-god:setOpposite( "ulx ungod", {_, _, true}, "!ungod" )
+god:setOpposite( "ulx ungod", {nil, nil, true}, "!ungod" )
 
 ------------------------------ Hp ------------------------------
 if SERVER then
@@ -371,7 +371,7 @@ cloak:addParam{ type=ULib.cmds.NumArg, min=0, max=255, default=255, hint="amount
 cloak:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 cloak:defaultAccess( ULib.ACCESS_ADMIN )
 cloak:help( "Cloaks target(s)." )
-cloak:setOpposite( "ulx uncloak", {_, _, _, true}, "!uncloak" )
+cloak:setOpposite( "ulx uncloak", {nil, nil, nil, true}, "!uncloak" )
 
 ------------------------------ Blind ------------------------------
 if SERVER then
@@ -412,7 +412,7 @@ blind:addParam{ type=ULib.cmds.NumArg, min=0, max=255, default=255, hint="amount
 blind:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 blind:defaultAccess( ULib.ACCESS_ADMIN )
 blind:help( "Blinds target(s)." )
-blind:setOpposite( "ulx unblind", {_, _, _, true}, "!unblind" )
+blind:setOpposite( "ulx unblind", {nil, nil, nil, true}, "!unblind" )
 
 ------------------------------ Jail ------------------------------
 local doJail
@@ -461,7 +461,7 @@ jail:addParam{ type=ULib.cmds.StringArg, hint="reason", ULib.cmds.optional}
 jail:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 jail:defaultAccess( ULib.ACCESS_ADMIN )
 jail:help( "Jails target." )
-jail:setOpposite( "ulx unjail", {_, _, _, _, true}, "!unjail" )
+jail:setOpposite( "ulx unjail", {nil, nil, nil, nil, true}, "!unjail" )
 
 ------------------------------ Jail TP ------------------------------
 if SERVER then
@@ -775,7 +775,7 @@ ragdoll:addParam{ type=ULib.cmds.PlayersArg }
 ragdoll:addParam{ type=ULib.cmds.BoolArg, invisible=true }
 ragdoll:defaultAccess( ULib.ACCESS_ADMIN )
 ragdoll:help( "ragdolls target(s)." )
-ragdoll:setOpposite( "ulx unragdoll", {_, _, true}, "!unragdoll" )
+ragdoll:setOpposite( "ulx unragdoll", {nil, nil, true}, "!unragdoll" )
 
 if SERVER then
 	local function ragdollSpawnCheck( ply )
@@ -843,7 +843,7 @@ if SERVER then
 		ent:AddRelationship("player D_NU 98") -- Don't attack other players
 		ent:AddEntityRelationship( ply, D_HT, 99 ) -- Hate target
 
-		ent:DisallowDeleting( true, _, true )
+		ent:DisallowDeleting( true, nil, true )
 		ent:DisallowMoving( true )
 
 		if not b then
@@ -867,7 +867,7 @@ if SERVER then
 				-- Make sure we didn't make a headcrab!
 				local ents = ents.FindByClass( "npc_headcrab_fast" )
 				for _, ent in ipairs( ents ) do
-					dist = ent:GetPos():Distance( pos )
+					local dist = ent:GetPos():Distance( pos )
 					if dist < 128 then -- Assume it's from the zombies
 						ent:Remove()
 					end

@@ -3,7 +3,7 @@ local CATEGORY_NAME = "Voting"
 ---------------
 --Public vote--
 ---------------
-if SERVER then ulx.convar( "voteEcho", "0", _, ULib.ACCESS_SUPERADMIN ) end -- Echo votes?
+if SERVER then ulx.convar( "voteEcho", "0", nil, ULib.ACCESS_SUPERADMIN ) end -- Echo votes?
 
 if SERVER then
 	util.AddNetworkString( "ulx_vote" )
@@ -75,7 +75,7 @@ function ulx.voteCallback( ply, command, argv )
 
 	local str = ply:Nick() .. " voted for: " .. ulx.voteInProgress.options[ id ]
 	if echo and not ulx.voteInProgress.noecho then
-		ULib.tsay( _, str ) -- TODO, color?
+		ULib.tsay( nil, str ) -- TODO, color?
 	end
 	ulx.logString( str )
 	if game.IsDedicated() then Msg( str .. "\n" ) end
@@ -122,7 +122,7 @@ local function voteDone( t )
 	else
 		str = "Vote results: Option '" .. t.options[ winner ] .. "' won. (" .. winnernum .. "/" .. t.voters .. ")"
 	end
-	ULib.tsay( _, str ) -- TODO, color?
+	ULib.tsay( nil, str ) -- TODO, color?
 	ulx.logString( str )
 	Msg( str .. "\n" )
 end
@@ -201,13 +201,13 @@ local function voteMapDone( t, argv, ply )
 		ulx.doVote( "Accept result and changemap to " .. changeTo .. "?", { "Yes", "No" }, voteMapDone2, 30000, { ply }, true, changeTo, ply )
 	else -- It's the server console, let's roll with it
 		str = "Vote results: Option '" .. t.options[ winner ] .. "' won. (" .. winnernum .. "/" .. t.voters .. ")"
-		ULib.tsay( _, str )
+		ULib.tsay( nil, str )
 		ulx.logString( str )
 		ULib.consoleCommand( "changelevel " .. changeTo .. "\n" )
 		return
 	end
 
-	ULib.tsay( _, str ) -- TODO, color?
+	ULib.tsay( nil, str ) -- TODO, color?
 	ulx.logString( str )
 	if game.IsDedicated() then Msg( str .. "\n" ) end
 end
@@ -228,10 +228,10 @@ function ulx.votemap2( calling_ply, ... )
 	end
 
 	if #argv > 1 then
-		ulx.doVote( "Change map to..", argv, voteMapDone, _, _, _, argv, calling_ply )
+		ulx.doVote( "Change map to..", argv, voteMapDone, nil, nil, nil, argv, calling_ply )
 		ulx.fancyLogAdmin( calling_ply, "#A started a votemap with options" .. string.rep( " #s", #argv ), ... )
 	else
-		ulx.doVote( "Change map to " .. argv[ 1 ] .. "?", { "Yes", "No" }, voteMapDone, _, _, _, argv, calling_ply )
+		ulx.doVote( "Change map to " .. argv[ 1 ] .. "?", { "Yes", "No" }, voteMapDone, nil, nil, nil, argv, calling_ply )
 		ulx.fancyLogAdmin( calling_ply, "#A started a votemap for #s", argv[ 1 ] )
 	end
 end
@@ -239,12 +239,12 @@ local votemap2 = ulx.command( CATEGORY_NAME, "ulx votemap2", ulx.votemap2, "!vot
 votemap2:addParam{ type=ULib.cmds.StringArg, completes=ulx.maps, hint="map", error="invalid map \"%s\" specified", ULib.cmds.restrictToCompletes, ULib.cmds.takeRestOfLine, repeat_min=1, repeat_max=10 }
 votemap2:defaultAccess( ULib.ACCESS_ADMIN )
 votemap2:help( "Starts a public map vote." )
-if SERVER then ulx.convar( "votemap2Successratio", "0.5", _, ULib.ACCESS_ADMIN ) end -- The ratio needed for a votemap2 to succeed
-if SERVER then ulx.convar( "votemap2Minvotes", "3", _, ULib.ACCESS_ADMIN ) end -- Minimum votes needed for votemap2
+if SERVER then ulx.convar( "votemap2Successratio", "0.5", nil, ULib.ACCESS_ADMIN ) end -- The ratio needed for a votemap2 to succeed
+if SERVER then ulx.convar( "votemap2Minvotes", "3", nil, ULib.ACCESS_ADMIN ) end -- Minimum votes needed for votemap2
 
 
 
-local function voteKickDone2( t, target, time, ply, reason )
+local function voteKickDone2( t, target, ply, reason )
 	local shouldKick = false
 
 	if t.results[ 1 ] and t.results[ 1 ] > 0 then
@@ -263,7 +263,7 @@ local function voteKickDone2( t, target, time, ply, reason )
 	end
 end
 
-local function voteKickDone( t, target, time, ply, reason )
+local function voteKickDone( t, target, ply, reason )
 	local results = t.results
 	local winner
 	local winnernum = 0
@@ -284,14 +284,14 @@ local function voteKickDone( t, target, time, ply, reason )
 			str = "Vote results: User voted to be kicked, but has already left."
 		elseif ply:IsValid() then
 			str = "Vote results: User will now be kicked, pending approval. (" .. winnernum .. "/" .. t.voters .. ")"
-			ulx.doVote( "Accept result and kick " .. target:Nick() .. "?", { "Yes", "No" }, voteKickDone2, 30000, { ply }, true, target, time, ply, reason )
+			ulx.doVote( "Accept result and kick " .. target:Nick() .. "?", { "Yes", "No" }, voteKickDone2, 30000, { ply }, true, target, ply, reason )
 		else -- Vote from server console, roll with it
 			str = "Vote results: User will now be kicked. (" .. winnernum .. "/" .. t.voters .. ")"
 			ULib.kick( target, "Vote kick successful." )
 		end
 	end
 
-	ULib.tsay( _, str ) -- TODO, color?
+	ULib.tsay( nil, str ) -- TODO, color?
 	ulx.logString( str )
 	if game.IsDedicated() then Msg( str .. "\n" ) end
 end
@@ -312,7 +312,7 @@ function ulx.votekick( calling_ply, target_ply, reason )
 		msg = msg .. " (" .. reason .. ")"
 	end
 
-	ulx.doVote( msg, { "Yes", "No" }, voteKickDone, _, _, _, target_ply, time, calling_ply, reason )
+	ulx.doVote( msg, { "Yes", "No" }, voteKickDone, nil, nil, nil, target_ply, calling_ply, reason )
 	if reason and reason ~= "" then
 		ulx.fancyLogAdmin( calling_ply, "#A started a votekick against #T (#s)", target_ply, reason )
 	else
@@ -324,8 +324,8 @@ votekick:addParam{ type=ULib.cmds.PlayerArg }
 votekick:addParam{ type=ULib.cmds.StringArg, hint="reason", ULib.cmds.optional, ULib.cmds.takeRestOfLine, completes=ulx.common_kick_reasons }
 votekick:defaultAccess( ULib.ACCESS_ADMIN )
 votekick:help( "Starts a public kick vote against target." )
-if SERVER then ulx.convar( "votekickSuccessratio", "0.6", _, ULib.ACCESS_ADMIN ) end -- The ratio needed for a votekick to succeed
-if SERVER then ulx.convar( "votekickMinvotes", "2", _, ULib.ACCESS_ADMIN ) end -- Minimum votes needed for votekick
+if SERVER then ulx.convar( "votekickSuccessratio", "0.6", nil, ULib.ACCESS_ADMIN ) end -- The ratio needed for a votekick to succeed
+if SERVER then ulx.convar( "votekickMinvotes", "2", nil, ULib.ACCESS_ADMIN ) end -- Minimum votes needed for votekick
 
 
 
@@ -371,7 +371,7 @@ local function voteBanDone( t, nick, steamid, time, ply, reason )
 		end
 	end
 
-	ULib.tsay( _, str ) -- TODO, color?
+	ULib.tsay( nil, str ) -- TODO, color?
 	ulx.logString( str )
 	Msg( str .. "\n" )
 end
@@ -392,7 +392,7 @@ function ulx.voteban( calling_ply, target_ply, minutes, reason )
 		msg = msg .. " (" .. reason .. ")"
 	end
 
-	ulx.doVote( msg, { "Yes", "No" }, voteBanDone, _, _, _, target_ply:Nick(), target_ply:SteamID(), minutes, calling_ply, reason )
+	ulx.doVote( msg, { "Yes", "No" }, voteBanDone, nil, nil, nil, target_ply:Nick(), target_ply:SteamID(), minutes, calling_ply, reason )
 	if reason and reason ~= "" then
 		ulx.fancyLogAdmin( calling_ply, "#A started a voteban of #i minute(s) against #T (#s)", minutes, target_ply, reason )
 	else
@@ -405,8 +405,8 @@ voteban:addParam{ type=ULib.cmds.NumArg, min=0, default=1440, hint="minutes", UL
 voteban:addParam{ type=ULib.cmds.StringArg, hint="reason", ULib.cmds.optional, ULib.cmds.takeRestOfLine, completes=ulx.common_kick_reasons }
 voteban:defaultAccess( ULib.ACCESS_ADMIN )
 voteban:help( "Starts a public ban vote against target." )
-if SERVER then ulx.convar( "votebanSuccessratio", "0.7", _, ULib.ACCESS_ADMIN ) end -- The ratio needed for a voteban to succeed
-if SERVER then ulx.convar( "votebanMinvotes", "3", _, ULib.ACCESS_ADMIN ) end -- Minimum votes needed for voteban
+if SERVER then ulx.convar( "votebanSuccessratio", "0.7", nil, ULib.ACCESS_ADMIN ) end -- The ratio needed for a voteban to succeed
+if SERVER then ulx.convar( "votebanMinvotes", "3", nil, ULib.ACCESS_ADMIN ) end -- Minimum votes needed for voteban
 
 -- Our regular votemap command
 local votemap = ulx.command( CATEGORY_NAME, "ulx votemap", ulx.votemap, "!votemap" )
